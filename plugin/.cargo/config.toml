@@ -1,0 +1,2 @@
+# No special flags needed — getrandom 0.2 with "custom" feature resolves
+# entirely within the WASM binary (no host imports required).

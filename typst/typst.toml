@@ -1,0 +1,10 @@
+[package]
+name = "mermaidjs"
+version = "0.1.0"
+entrypoint = "lib.typ"
+description = "Render Mermaid.js diagrams in Typst using the real mermaid-js renderer via the typst-mermaid CLI"
+authors = ["oxisto"]
+license = "MIT"
+repository = "https://github.com/oxisto/typst-mermaidjs"
+keywords = ["mermaid", "diagram", "visualization", "flowchart"]
+categories = ["visualization"]

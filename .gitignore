@@ -1,0 +1,5 @@
+node_modules/
+.mermaid-cache/
+target/
+*.pdf
+*.png

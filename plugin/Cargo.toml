@@ -1,0 +1,29 @@
+[package]
+name = "typst-mermaidjs"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Pure-Rust JS engine — compiles to wasm32-unknown-unknown (no WASI, no C deps)
+boa_engine = { version = "0.20", default-features = false }
+
+# wasm-minimal-protocol lets Typst call our plugin with byte-slice arguments
+wasm-minimal-protocol = "0.2"
+
+# getrandom: use custom backend so we don't pull in wasm-bindgen.
+# Typst's plugin host doesn't provide wasm-bindgen JS imports.
+# The --cfg getrandom_backend="custom" rustflag (in .cargo/config.toml) tells
+# getrandom 0.3 to call our __getrandom_custom symbol instead of the default.
+getrandom = { version = "0.2", features = ["custom"] }
+
+[profile.release]
+opt-level = "z"      # minimise binary size
+lto = true
+codegen-units = 1
+strip = true
+
+[workspace]
+# Keep this crate out of any parent workspace

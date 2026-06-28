@@ -1,0 +1,11 @@
+[package]
+name = "patch-wasm"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# WASM IR manipulation
+walrus = "0.26"
+
+[workspace]
+
